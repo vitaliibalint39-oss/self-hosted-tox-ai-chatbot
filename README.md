@@ -18,7 +18,7 @@ Read the [engineering case study](docs/CASE-STUDY.md).
 
 ## Status
 
-Experimental, not production-ready. The repository includes a sanitized source derivative and an inactive workflow template. The owner approved GPL-3.0-only for original source; the full license text is pending. Third-party license review is preliminary. No live network deployment is recommended without explicit provider authorization. The published derivative has not been live-tested or built as a Docker image.
+Experimental, not production-ready. The repository includes a sanitized source derivative and an inactive workflow template. The owner approved GPL-3.0-only for original source; see [LICENSE](LICENSE). Third-party license review is preliminary. No live network deployment is recommended without explicit provider authorization. The published derivative has not been live-tested or built as a Docker image.
 
 ## Repository contents
 
@@ -27,6 +27,6 @@ Experimental, not production-ready. The repository includes a sanitized source d
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security limitations](SECURITY.md)
 - [Dependency review](docs/DEPENDENCIES.md)
-- [Earlier offline test results](docs/TEST-RESULTS.md)
+- [Offline test results](docs/TEST-RESULTS.md)
 
 The Dockerfile defaults to an informational message, not a running bot. The workflow requires a separately configured header-auth credential and a reachable local Ollama endpoint. Do not use production credentials or private Tox profiles in this repository.
