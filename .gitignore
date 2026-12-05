@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+data/
+*.tox
+__pycache__/
+*.pyc
+config/bootstrap.json
+config/bot.json
