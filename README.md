@@ -1,5 +1,7 @@
 # Self-hosted Tox AI chatbot
 
+[![Offline tests](https://github.com/vitaliibalint39-oss/self-hosted-tox-ai-chatbot/actions/workflows/offline-tests.yml/badge.svg)](https://github.com/vitaliibalint39-oss/self-hosted-tox-ai-chatbot/actions/workflows/offline-tests.yml)
+
 Experimental proof of concept integrating Tox, Python, n8n, Ollama and Qwen on a CPU-only Linux VPS.
 
 ## Architecture
