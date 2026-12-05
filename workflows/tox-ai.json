@@ -1,0 +1,110 @@
+{
+  "name": "Local Tox AI Webhook",
+  "nodes": [
+    {
+      "id": "048fee45-68c2-4a46-9342-56ea828b9f04",
+      "name": "Tox Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tox-ai",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "9676bc8b-3e69-4429-bae7-270fcc432cde",
+      "name": "Validate Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const text = $input.first().json.body?.message;\nif (typeof text !== 'string' || !text.trim() || text.length > 1000) throw new Error('Invalid message');\nreturn [{json: {message: text.trim()}}];"
+      }
+    },
+    {
+      "id": "54eb007a-b11f-4bb6-8ee5-80333e5a8799",
+      "name": "Local Qwen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://ollama:11434/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({model:\"qwen3.5:4b\",messages:[{role:\"system\",content:\"You are Local AI, a local AI assistant. Clearly identify yourself as AI. Reply briefly in the user's language. Do not claim access to systems or private data.\"},{role:\"user\",content:$json.message}],stream:false,think:false,options:{temperature:0.3,num_ctx:4096,num_thread:2,num_predict:256}}) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "65bb960a-5984-4cf9-83ba-5d7987cb6aa8",
+      "name": "AI Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{reply:$input.first().json.message.content}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Tox Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Message": {
+      "main": [
+        [
+          {
+            "node": "Local Qwen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Local Qwen": {
+      "main": [
+        [
+          {
+            "node": "AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}
